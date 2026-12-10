@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "id": "hello",
+  "name": "示例模块",
+  "hint": "计数器 · 模块开发示例",
+  "symbol": "sparkles",
+  "tint": "#ff9f0a",
+  "version": "1.0.0",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-hello" },
+  "ui": { "bundle": "UI/PBoxMod_hello.bundle" },
+  "capabilities": ["notification", "tray.push"],
+  "panel": {
+    "card": {
+      "actions": [{ "id": "reset", "symbol": "undo", "label": "清零" }]
+    }
+  },
+  "hotkeys": [
+    { "action": "add", "default": "", "label": "计数 +1", "handler": "ui:add" }
+  ],
+  "traySource": { "mode": "hello", "label": "示例计数" },
+  "settings": { "page": true },
+  "services": {
+    "provides": [{ "method": "hello.add", "label": "计数 +N" }],
+    "uses": []
+  },
+  "defaultDisplay": "card",
+  "permissions": ["notifications"],
+  "category": "示例",
+  "description": "模块开发示例:一个计数器。演示卡片、设置页、卡片头部按钮、快捷键、菜单栏文字、系统通知、逻辑进程 RPC、事件推送、持久化与跨模块服务。"
+}

@@ -673,6 +673,7 @@
             "clipboard": "clip.stats",
             "screenshot": "mod.wake",
             "note": "note.tree",
+            "hello": "hello.get",  // 示例模块(Examples/hello)
         ]
     }
 

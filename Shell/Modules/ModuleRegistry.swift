@@ -147,7 +147,7 @@ final class ModuleRegistry {
 }
 
 #if DEBUG
-    /// Debug 壳的 dev 发现:仓库 `Modules/*/module.json` + 与 App 同目录的构建产物
+    /// Debug 壳的 dev 发现:仓库 `Modules/*/module.json`、`Examples/*/module.json` + 与 App 同目录的构建产物
     /// (`PBoxMod_<id>.bundle`、`pbox-mod-<id>`)。与 0.4.x 不同,**无需先打包上架再安装**——
     /// 仓库里有、编出来了,就当已装(Debug 数据目录与正式版隔离,不会污染用户数据)。
     enum DevModuleDiscovery {
@@ -158,16 +158,26 @@ final class ModuleRegistry {
                 .deletingLastPathComponent().appendingPathComponent("Modules", isDirectory: true)
         }
 
+        /// 示例模块(Examples/<id>):只在 Debug 里被发现,不内置进正式 App
+        static var exampleModulesDir: URL {
+            repoModulesDir.deletingLastPathComponent().appendingPathComponent("Examples", isDirectory: true)
+        }
+
         static var productsDir: URL { Bundle.main.bundleURL.deletingLastPathComponent() }
 
         static func discover() -> [InstalledModule] {
             // PBOX_NO_DEV_MODULES=1:关闭 dev 发现,用来测真实的市场安装链路
             if ProcessInfo.processInfo.environment["PBOX_NO_DEV_MODULES"] == "1" { return [] }
             let fm = FileManager.default
-            guard let names = try? fm.contentsOfDirectory(atPath: repoModulesDir.path) else { return [] }
+            var candidates: [(id: String, root: URL)] = []
+            for dir in [repoModulesDir, exampleModulesDir] {
+                for id in ((try? fm.contentsOfDirectory(atPath: dir.path)) ?? []).sorted()
+                where ModuleID.isValid(id) && !candidates.contains(where: { $0.id == id }) {
+                    candidates.append((id, dir.appendingPathComponent(id, isDirectory: true)))
+                }
+            }
             var out: [InstalledModule] = []
-            for id in names.sorted() where ModuleID.isValid(id) {
-                let root = repoModulesDir.appendingPathComponent(id, isDirectory: true)
+            for (id, root) in candidates {
                 guard let data = try? Data(contentsOf: root.appendingPathComponent("module.json")),
                     let manifest = try? JSONDecoder().decode(ModuleManifest.self, from: data), manifest.id == id
                 else { continue }

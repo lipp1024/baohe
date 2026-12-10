@@ -186,8 +186,11 @@ targets:
           set -e
           DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Modules"
           rm -rf "$DEST"
+          APP="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH"
           for m in "$SRCROOT"/Modules/*/module.json; do
             id=$(basename "$(dirname "$m")")
+            # 只给真正嵌进 App 的模块放清单(Modules/ 下未加进依赖的第三方模块跳过)
+            [ -e "$APP/PlugIns/PBoxMod_$id.bundle" ] || [ -e "$APP/Helpers/pbox-mod-$id" ] || continue
             mkdir -p "$DEST/$id"
             cp "$m" "$DEST/$id/module.json"
           done
@@ -339,11 +342,55 @@ targets:
       - package: BaohePackages
         product: NoteKit
 
+  # 示例模块(Examples/hello,见 docs/module-dev.md):与上面的模板等价,只是源码在 Examples/ 下。
+  # 不在 Baohe 的依赖里 → 不内置进正式 App;Debug 版会从 Examples/ + 编译产物自动发现它。
+  PBoxMod_hello:
+    type: bundle
+    platform: macOS
+    sources:
+      - path: Examples/hello/UI
+      - path: Examples/hello/Shared
+    dependencies:
+      - target: PBoxKit
+        embed: false
+    info:
+      path: build/Info/PBoxMod_hello-Info.plist
+      properties:
+        NSPrincipalClass: PBoxMod_hello.Module
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        PRODUCT_NAME: PBoxMod_hello
+        PRODUCT_MODULE_NAME: PBoxMod_hello
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.mod.hello
+        WRAPPER_EXTENSION: bundle
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+  pbox-mod-hello:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Examples/hello/Core
+      - path: Examples/hello/Shared
+    dependencies:
+      - package: BaohePackages
+        product: PBoxModuleRuntime
+      - package: BaohePackages
+        product: PBoxProto
+    settings:
+      base:
+        PRODUCT_NAME: pbox-mod-hello
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.mod.hello.core
+        SKIP_INSTALL: YES
+
 schemes:
   Baohe:
     build:
       targets:
         Baohe: all
+        PBoxMod_hello: all
+        pbox-mod-hello: all
         PBoxMod_vibeusage: all
         pbox-mod-vibeusage: all
         PBoxMod_sysmon: all

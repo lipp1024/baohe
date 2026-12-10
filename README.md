@@ -64,17 +64,28 @@ Packages/            纯逻辑 SPM 包，不依赖 AppKit
   PBoxModuleRuntime  模块逻辑进程运行时
   NoteKit            悬浮笔记存储
 Modules/<id>/        各模块：module.json + UI（bundle）+ Core（逻辑进程）
-Tools/               dev.sh / release.sh / build_module.sh / gallery.sh
+Examples/hello/      示例模块（只在 Debug 版里加载，不打进正式 App）
+docs/                模块开发指南、踩坑志
+Tools/               dev.sh / new_module.sh / release.sh / build_module.sh / gallery.sh
 ```
 
 ## 写模块
+
+```bash
+bash Tools/new_module.sh demo "演示"   # 从示例生成 Modules/demo 并注册进工程
+bash Tools/dev.sh                      # 面板里就有「演示」卡片了
+```
 
 一个模块由三部分组成：
 - `module.json`：模块清单
 - UI bundle：在壳进程里加载，提供卡片、窗口和设置页
 - 逻辑进程：独立进程，和壳之间用 NDJSON RPC 通信
 
-最简单的参考是 `Modules/battery`。完整的模块开发文档正在编写。
+文档：
+- [模块开发指南](docs/module-dev.md)：清单字段、RPC 协议、界面 SDK、壳能力、调试、打包分发，人和 AI 都能照着写
+- [示例模块 Examples/hello](Examples/hello)：一个计数器，演示卡片、设置、快捷键、菜单栏文字、通知、持久化
+- [踩坑志](docs/lessons.md)：踩过的坑和对应的规矩
+- [AGENTS.md](AGENTS.md)：给 AI 编程助手的项目说明
 
 ## 打包发布
 

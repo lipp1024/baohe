@@ -10,6 +10,7 @@ ID="${1:?用法:build_module.sh <id> [--dev]}"
 DEV=0
 if [[ " $* " == *" --dev "* ]]; then DEV=1; fi
 MANIFEST="Modules/$ID/module.json"
+[ -f "$MANIFEST" ] || MANIFEST="Examples/$ID/module.json"   # 示例模块
 [ -f "$MANIFEST" ] || { echo "❌ 没有 $MANIFEST"; exit 1; }
 VERSION=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$MANIFEST")
 KEY="${PBOX_MODULE_KEY:-}"
