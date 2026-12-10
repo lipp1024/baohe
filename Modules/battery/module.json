@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "battery",
+  "name": "电池",
+  "hint": "本机与蓝牙外设电量",
+  "symbol": "battery",
+  "tint": "#34c759",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-battery" },
+  "ui": { "bundle": "UI/PBoxMod_battery.bundle" },
+  "capabilities": ["tray.push", "ble.battery", "hid.logitech"],
+  "panel": {
+    "card": {
+      "actions": [
+        {
+          "id": "awake",
+          "symbol": "moon",
+          "onSymbol": "moonOff",
+          "label": "正常模式(点击开启不睡眠)",
+          "onLabel": "不睡眠模式(点击恢复)",
+          "handler": "toggle:preventSleep"
+        }
+      ]
+    }
+  },
+  "traySource": { "mode": "battery", "label": "电量" },
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": ["bluetooth"],
+  "category": "系统显示",
+  "description": "本机电池电量、健康度与剩余时间,以及蓝牙键盘、鼠标、触控板、AirPods 等外设电量(含罗技 MX 系列);可在菜单栏显示彩色电量图标,一键开启不睡眠模式。"
+}

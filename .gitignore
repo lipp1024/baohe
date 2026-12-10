@@ -1,0 +1,12 @@
+*.xcodeproj/
+build/
+DerivedData/
+.build/
+.swiftpm/
+Packages/.build/
+dist/
+*.pboxmod
+*.dmg
+module_key.txt
+.DS_Store
+Tools/signing.local.sh

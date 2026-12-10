@@ -1,0 +1,31 @@
+{
+  "schema": 2,
+  "id": "screenshot",
+  "name": "截图",
+  "hint": "截图 · OCR · 翻译 · 二维码",
+  "symbol": "camera",
+  "tint": "#ff2d55",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-screenshot" },
+  "ui": { "bundle": "UI/PBoxMod_screenshot.bundle" },
+  "capabilities": ["capture", "ai.config"],
+  "windows": [
+    {
+      "name": "ocrpad",
+      "title": "OCR 结果",
+      "width": 400,
+      "height": 460,
+      "style": { "kind": "panel", "material": "popover", "level": "floating", "activates": true, "remember": "frame", "spaces": "all", "resizable": true, "shadow": true }
+    }
+  ],
+  "hotkeys": [
+    { "action": "take", "default": "Cmd+Shift+2", "label": "截图", "handler": "ui:take", "primary": true },
+    { "action": "quickOcr", "default": "Cmd+Shift+O", "label": "快速 OCR", "handler": "ui:quickOcr" }
+  ],
+  "settings": { "page": true, "secretKeys": ["youdaoSecret"] },
+  "defaultDisplay": "widget",
+  "permissions": ["screen"],
+  "category": "办公效率",
+  "description": "截图:拖拽框选或悬停整窗截取,多显示器同时可选;矩形、箭头、马赛克、文字标注,取色、二维码识别、镜像旋转;截完可钉在桌面(悬浮图上可直接框选文字复制)。⌘⇧O 快速识别文字,支持离线(本机 Vision)与有道(自填凭据)两种 OCR;选中文字可一键翻译(系统翻译,或你在「AI 模型」里配置的服务)。"
+}

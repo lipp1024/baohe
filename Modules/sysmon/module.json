@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "sysmon",
+  "name": "系统监控",
+  "hint": "CPU · 内存 · 磁盘 · 网络",
+  "symbol": "activity",
+  "tint": "#007aff",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-sysmon" },
+  "ui": { "bundle": "UI/PBoxMod_sysmon.bundle" },
+  "capabilities": ["tray.push"],
+  "panel": {
+    "card": {
+      "actions": [{ "id": "ports", "symbol": "plug", "label": "端口管理", "handler": "win:ports" }]
+    }
+  },
+  "traySource": { "modes": [{ "mode": "cpu", "label": "CPU" }, { "mode": "mem", "label": "内存" }, { "mode": "net", "label": "网速" }] },
+  "windows": [
+    {
+      "name": "ports",
+      "title": "端口管理",
+      "width": 460,
+      "height": 560,
+      "style": { "kind": "window", "level": "normal", "resizable": true, "remember": "frame", "spaces": "active" }
+    }
+  ],
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": [],
+  "category": "系统显示",
+  "description": "实时查看 CPU(含每个核心)、内存、磁盘与网速,可在菜单栏显示 CPU / 内存 / 网速;端口管理窗口列出所有 TCP 监听端口及进程,一键结束占用端口的进程(支持管理员模式查看系统进程)。"
+}

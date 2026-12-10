@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "id": "shelf",
+  "name": "暂存柜",
+  "hint": "文件临时暂存 · 拖入拖出",
+  "symbol": "tray",
+  "tint": "#5ac8fa",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-shelf" },
+  "ui": { "bundle": "UI/PBoxMod_shelf.bundle" },
+  "capabilities": [],
+  "windows": [
+    {
+      "name": "shelf",
+      "width": 240,
+      "height": 340,
+      "style": { "kind": "panel", "material": "hudWindow", "level": "floating", "activates": true, "remember": "frame", "spaces": "all", "resizable": true, "shadow": true }
+    }
+  ],
+  "hotkeys": [{ "action": "toggle", "default": "Cmd+Shift+S", "label": "暂存柜", "handler": "win:shelf", "primary": true }],
+  "settings": { "page": true },
+  "services": { "provides": [], "uses": ["note.createFromText"] },
+  "defaultDisplay": "widget",
+  "permissions": [],
+  "category": "办公效率",
+  "description": "文件临时暂存柜:把文件或文件夹拖进来先放着(只记引用,不复制),需要时再拖到 Finder、聊天窗口或网页上传框;双击打开、一键在 Finder 中显示,清空时可选只清记录或连同原文件删除。"
+}

@@ -1,0 +1,372 @@
+# 宝盒原生版工程(xcodegen 生成 Baohe.xcodeproj;.xcodeproj 不入库)
+#   xcodegen generate(签名团队/身份来自环境变量,见 Tools/signing.example.sh)
+name: Baohe
+options:
+  bundleIdPrefix: app.baohe
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: zh-Hans
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    DEVELOPMENT_TEAM: "${PBOX_TEAM_ID}"
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "100"
+    CODE_SIGN_STYLE: Manual
+  configs:
+    Debug:
+      # 默认 ad-hoc;Tools/dev.sh 会按 PBOX_SIGN_IDENTITY / 钥匙串里的证书覆盖(身份稳定 → TCC 授权不会每次重编都失效)
+      CODE_SIGN_IDENTITY: "-"
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      CODE_SIGN_IDENTITY: "Developer ID Application"
+      ONLY_ACTIVE_ARCH: NO
+      OTHER_CODE_SIGN_FLAGS: "--timestamp"
+
+packages:
+  BaohePackages:
+    path: Packages
+  # 6tail 农历(与 0.4.x 卡片黄历用的 lunar-typescript 同一作者、同一算法)
+  LunarSwift:
+    url: https://github.com/6tail/lunar-swift
+    exactVersion: 1.1.8
+
+# 模块:每个模块两个 target(UI bundle + 逻辑进程),由模板生成。新增模块只需在下方 targets 加两行。
+targetTemplates:
+  ModuleUI:
+    type: bundle
+    platform: macOS
+    sources:
+      - path: Modules/${moduleId}/UI
+      - path: Modules/${moduleId}/Shared
+        optional: true
+    dependencies:
+      # 只链接不嵌入:运行时用宿主 App 里的 PBoxKit.framework(@executable_path/../Frameworks)
+      - target: PBoxKit
+        embed: false
+    info:
+      path: build/Info/PBoxMod_${moduleId}-Info.plist
+      properties:
+        NSPrincipalClass: PBoxMod_${moduleId}.Module
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        PRODUCT_NAME: PBoxMod_${moduleId}
+        PRODUCT_MODULE_NAME: PBoxMod_${moduleId}
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.mod.${moduleId}
+        WRAPPER_EXTENSION: bundle
+        SKIP_INSTALL: YES
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+  ModuleCore:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Modules/${moduleId}/Core
+      - path: Modules/${moduleId}/Shared
+        optional: true
+    dependencies:
+      - package: BaohePackages
+        product: PBoxModuleRuntime
+      - package: BaohePackages
+        product: PBoxProto
+    settings:
+      base:
+        PRODUCT_NAME: pbox-mod-${moduleId}
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.mod.${moduleId}.core
+        SKIP_INSTALL: YES
+
+targets:
+  Baohe:
+    type: application
+    platform: macOS
+    sources:
+      - path: Shell
+    resources:
+      - path: Shell/Resources
+        optional: true
+    dependencies:
+      - package: BaohePackages
+        product: BaoheCore
+      - package: BaohePackages
+        product: PBoxProto
+      - target: PBoxKit
+      # 官方模块全部内置(开源版不依赖在线市场):进程 → Contents/Helpers,界面 → Contents/PlugIns,
+      # 清单由下方脚本拷到 Contents/Resources/Modules/<id>/module.json
+      - target: PBoxMod_vibeusage
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-vibeusage
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_sysmon
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-sysmon
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_battery
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-battery
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_calendar
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-calendar
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_shelf
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-shelf
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_lanshare
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-lanshare
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_pomodoro
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-pomodoro
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_clipboard
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-clipboard
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_screenshot
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-screenshot
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+      - target: PBoxMod_note
+        embed: true
+        codeSign: true
+        copy: { destination: plugins }
+      - target: pbox-mod-note
+        embed: true
+        codeSign: true
+        copy: { destination: wrapper, subpath: Contents/Helpers }
+    postBuildScripts:
+      - name: 内置模块清单
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Modules"
+          rm -rf "$DEST"
+          for m in "$SRCROOT"/Modules/*/module.json; do
+            id=$(basename "$(dirname "$m")")
+            mkdir -p "$DEST/$id"
+            cp "$m" "$DEST/$id/module.json"
+          done
+    info:
+      path: Shell/Info.plist
+      properties:
+        CFBundleDisplayName: 宝盒
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleIconFile: icon
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSPrincipalClass: NSApplication
+        NSHumanReadableCopyright: © 宝盒
+        NSLocalNetworkUsageDescription: 宝盒用于在同一局域网内分享与接收文件。
+        NSBonjourServices: [_http._tcp]
+        NSScreenCaptureUsageDescription: 宝盒用于截图、文字识别(OCR)与二维码识别。
+        NSDownloadsFolderUsageDescription: 宝盒用于统计与整理下载目录中的文件。
+        NSDesktopFolderUsageDescription: 宝盒用于将截图保存到桌面。
+        NSBluetoothAlwaysUsageDescription: 读取蓝牙外设(罗技鼠标等)的电量信息
+        NSAppleEventsUsageDescription: 宝盒用于以管理员权限结束占用端口的进程。
+        # 模块目录:GitHub 上的 catalog.json 地址,打包时预埋;空 = 只有内置模块 + 本地 .pboxmod
+        BaoheModuleCatalog: $(BAOHE_MODULE_CATALOG)
+        # 壳更新源:GitHub Release 所在仓库(owner/repo 或 https://github.com/owner/repo),打包时由 release.sh 预埋;空 = 不检查更新
+        BaoheUpdateRepo: $(BAOHE_UPDATE_REPO)
+    entitlements:
+      path: Config/Shell.entitlements
+      properties:
+        # 开发者模式要加载他人签名/未签名的模块 bundle(用户已明确选择保留)
+        com.apple.security.cs.disable-library-validation: true
+        com.apple.security.automation.apple-events: true
+    settings:
+      base:
+        PRODUCT_NAME: 宝盒
+        PRODUCT_MODULE_NAME: Baohe
+        EXECUTABLE_NAME: pbox
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.desktop
+        BAOHE_MODULE_CATALOG: ""
+        BAOHE_UPDATE_REPO: ""
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+      configs:
+        Debug:
+          # 数据目录与正式版隔离($A = ~/Library/Application Support/app.baohe.desktop.dev)
+          PRODUCT_BUNDLE_IDENTIFIER: app.baohe.desktop.dev
+          PRODUCT_NAME: 宝盒 Dev
+
+  PBoxKit:
+    type: framework
+    platform: macOS
+    sources:
+      - path: PBoxKit
+    info:
+      path: PBoxKit/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.PBoxKit
+        # ABI 稳定:模块 bundle 跨壳版本二进制兼容
+        BUILD_LIBRARY_FOR_DISTRIBUTION: YES
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+        INSTALL_PATH: "@rpath"
+        DYLIB_INSTALL_NAME_BASE: "@rpath"
+
+  PBoxMod_vibeusage:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: vibeusage }
+  pbox-mod-vibeusage:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: vibeusage }
+  PBoxMod_sysmon:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: sysmon }
+  pbox-mod-sysmon:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: sysmon }
+  PBoxMod_battery:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: battery }
+  pbox-mod-battery:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: battery }
+  PBoxMod_calendar:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: calendar }
+  pbox-mod-calendar:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Modules/calendar/Core
+      - path: Modules/calendar/Shared
+    dependencies:
+      - package: BaohePackages
+        product: PBoxModuleRuntime
+      - package: BaohePackages
+        product: PBoxProto
+      - package: LunarSwift
+    settings:
+      base:
+        PRODUCT_NAME: pbox-mod-calendar
+        PRODUCT_BUNDLE_IDENTIFIER: app.baohe.mod.calendar.core
+        SKIP_INSTALL: YES
+        # LunarSwift 是 Swift 5 语言模式的包;本 target 照常 Swift 6
+  PBoxMod_shelf:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: shelf }
+  pbox-mod-shelf:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: shelf }
+  PBoxMod_lanshare:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: lanshare }
+  pbox-mod-lanshare:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: lanshare }
+  PBoxMod_pomodoro:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: pomodoro }
+  pbox-mod-pomodoro:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: pomodoro }
+  PBoxMod_clipboard:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: clipboard }
+  pbox-mod-clipboard:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: clipboard }
+  PBoxMod_screenshot:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: screenshot }
+  pbox-mod-screenshot:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: screenshot }
+  # 悬浮笔记:两边都静态链接 NoteKit(存储 + Markdown 解析,纯逻辑,swift test 覆盖);模板的依赖会与这里的合并
+  PBoxMod_note:
+    templates: [ModuleUI]
+    templateAttributes: { moduleId: note }
+    dependencies:
+      - package: BaohePackages
+        product: NoteKit
+  pbox-mod-note:
+    templates: [ModuleCore]
+    templateAttributes: { moduleId: note }
+    dependencies:
+      - package: BaohePackages
+        product: NoteKit
+
+schemes:
+  Baohe:
+    build:
+      targets:
+        Baohe: all
+        PBoxMod_vibeusage: all
+        pbox-mod-vibeusage: all
+        PBoxMod_sysmon: all
+        pbox-mod-sysmon: all
+        PBoxMod_battery: all
+        pbox-mod-battery: all
+        PBoxMod_pomodoro: all
+        pbox-mod-pomodoro: all
+        PBoxMod_calendar: all
+        pbox-mod-calendar: all
+        PBoxMod_shelf: all
+        pbox-mod-shelf: all
+        PBoxMod_lanshare: all
+        pbox-mod-lanshare: all
+        PBoxMod_clipboard: all
+        pbox-mod-clipboard: all
+        PBoxMod_screenshot: all
+        pbox-mod-screenshot: all
+        PBoxMod_note: all
+        pbox-mod-note: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    archive:
+      config: Release

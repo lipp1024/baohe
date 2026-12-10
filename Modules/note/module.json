@@ -1,0 +1,22 @@
+{
+  "schema": 2,
+  "id": "note",
+  "name": "悬浮笔记",
+  "hint": "Markdown 随手记 · 悬浮置顶",
+  "symbol": "note",
+  "tint": "#ffd60a",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-note" },
+  "ui": { "bundle": "UI/PBoxMod_note.bundle" },
+  "capabilities": [],
+  "hotkeys": [
+    { "action": "toggle", "default": "Cmd+Shift+N", "label": "悬浮笔记", "handler": "ui:toggle", "primary": true }
+  ],
+  "settings": { "page": true },
+  "services": { "provides": [{ "method": "note.createFromText", "label": "追加文本到今日笔记" }], "uses": [] },
+  "defaultDisplay": "hotkey",
+  "permissions": [],
+  "category": "办公效率",
+  "description": "悬浮笔记:Markdown 随手记,窗口可置顶悬浮、折叠成一条标题栏、同时开多个。所见即所得的实时渲染(光标所在段落显示原始标记),支持标题、粗斜体、任务清单、代码块、图片粘贴;侧栏目录树、⌘F 页内查找、⌘⇧F 搜索全部笔记。⌘⇧N 显示/隐藏全部笔记窗口。"
+}

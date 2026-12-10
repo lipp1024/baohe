@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "id": "clipboard",
+  "name": "剪贴板",
+  "hint": "历史记录 · 搜索 · 回填",
+  "symbol": "clipboard",
+  "tint": "#ff9500",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-clipboard" },
+  "ui": { "bundle": "UI/PBoxMod_clipboard.bundle" },
+  "capabilities": ["pasteboard.watch", "pasteboard.write", "pasteboard.pasteInto"],
+  "panel": {
+    "card": {
+      "actions": [
+        { "id": "pause", "symbol": "pause", "onSymbol": "play", "label": "暂停剪贴板记录", "onLabel": "恢复剪贴板记录", "handler": "toggle:paused" },
+        { "id": "history", "symbol": "window", "label": "历史窗口", "handler": "win:history" }
+      ]
+    }
+  },
+  "windows": [
+    {
+      "name": "history",
+      "width": 720,
+      "height": 460,
+      "style": { "kind": "panel", "material": "popover", "level": "floating", "activates": true, "remember": "none", "spaces": "all", "resizable": false, "shadow": true, "transient": true }
+    }
+  ],
+  "hotkeys": [{ "action": "toggleHistory", "default": "Cmd+Shift+V", "label": "剪贴板", "handler": "win:history", "primary": true }],
+  "services": { "provides": [{ "method": "clip.putText", "label": "写入剪贴板历史" }], "uses": [] },
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": ["accessibility"],
+  "category": "办公效率",
+  "description": "剪贴板历史:自动记录复制过的文字、图片和文件,支持搜索(/pic 只看图片、/url 只看链接)、置顶与图片文字识别(OCR)。⌘⇧V 呼出历史窗口,↑↓ 选择、回车直接粘贴回原来的 App。密码管理器标记为隐私的内容不会被记录。"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "pomodoro",
+  "name": "番茄钟",
+  "hint": "专注计时,多轮循环与休息提醒",
+  "symbol": "timer",
+  "tint": "#ff453a",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-pomodoro" },
+  "ui": { "bundle": "UI/PBoxMod_pomodoro.bundle" },
+  "capabilities": ["notification", "tray.push"],
+  "panel": {
+    "card": { "actions": [{ "id": "float", "symbol": "square", "label": "浮窗", "handler": "win:float" }] },
+    "widget": {}
+  },
+  "windows": [
+    {
+      "name": "float",
+      "width": 220,
+      "height": 143,
+      "style": { "kind": "panel", "material": "hudWindow", "level": "floating", "activates": false, "remember": "position", "spaces": "all", "resizable": false, "shadow": true, "clear": true }
+    }
+  ],
+  "hotkeys": [{ "action": "float", "default": "", "label": "显示/隐藏番茄浮窗", "handler": "win:float", "primary": true }],
+  "traySource": { "mode": "pomodoro", "label": "番茄倒计时" },
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": ["notifications"],
+  "category": "办公效率",
+  "description": "专注计时番茄钟:支持单轮 / 多轮循环与轮间休息,可自定义工作与休息时长。倒计时可显示在卡片(进度条倒退)、独立浮窗(闹钟样式,阶段变色)或系统菜单栏。每轮结束按你选择的方式提醒——系统通知、浮窗卡片变色(完成变绿并道贺)或两者兼有。设置内可查询历史番茄记录。"
+}

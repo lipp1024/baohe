@@ -1,0 +1,19 @@
+{
+  "schema": 2,
+  "id": "lanshare",
+  "name": "文件共享",
+  "hint": "HTTP 文件共享",
+  "symbol": "share",
+  "tint": "#00c1b6",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-lanshare" },
+  "ui": { "bundle": "UI/PBoxMod_lanshare.bundle" },
+  "capabilities": [],
+  "panel": { "card": { "actions": [{ "id": "openDir", "symbol": "folder", "label": "打开分享目录" }] } },
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": ["localNetwork"],
+  "category": "开发常用",
+  "description": "一键把文件夹分享到局域网:同一 WiFi 下手机扫码或电脑浏览器打开即可浏览、下载(支持断点续传);可固定端口或随机端口,记录访问与下载日志。"
+}

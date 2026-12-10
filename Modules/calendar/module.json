@@ -1,0 +1,25 @@
+{
+  "schema": 2,
+  "id": "calendar",
+  "name": "万年历",
+  "hint": "农历 · 节气 · 节假日",
+  "symbol": "calendar",
+  "tint": "#ff3b30",
+  "version": "1.0.1",
+  "minShell": "1.0.0",
+  "process": { "exec": "bin/pbox-mod-calendar" },
+  "ui": { "bundle": "UI/PBoxMod_calendar.bundle" },
+  "capabilities": ["notification", "tray.push"],
+  "panel": {
+    "card": {
+      "actions": [{ "id": "fortune", "symbol": "sticks", "label": "今日抽签", "showWhen": "fortuneEnabled" }]
+    }
+  },
+  "traySource": { "mode": "calendar", "label": "日历" },
+  "services": { "provides": [], "uses": ["note.createFromText"] },
+  "settings": { "page": true },
+  "defaultDisplay": "card",
+  "permissions": ["notifications"],
+  "category": "系统显示",
+  "description": "万年历:农历、二十四节气、传统节日与法定节假日(含调休);悬停日期查看老黄历宜忌;右键日期加待办(可定时提醒)、设休息日、记心情,可拖动多选;可选每日抽签。菜单栏可显示今日日期图标。"
+}

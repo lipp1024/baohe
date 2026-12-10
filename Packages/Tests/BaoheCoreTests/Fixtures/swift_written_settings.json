@@ -1,0 +1,68 @@
+{
+  "aiDefaultProvider" : "p1",
+  "aiProviders" : [
+    {
+      "apiKey" : "sk-x",
+      "baseUrl" : "https://api.anthropic.com",
+      "defaultModel" : "m1",
+      "flavor" : "anthropic",
+      "id" : "p1",
+      "models" : [
+        "m1",
+        "m2"
+      ],
+      "name" : "Anthropic"
+    }
+  ],
+  "appearance" : "dark",
+  "cards" : [
+    {
+      "collapsed" : false,
+      "disabled" : false,
+      "id" : "calendar",
+      "visible" : true,
+      "widget" : false
+    },
+    {
+      "collapsed" : true,
+      "disabled" : true,
+      "id" : "petisland",
+      "visible" : false,
+      "widget" : true
+    }
+  ],
+  "developerMode" : true,
+  "futureKey" : {
+    "x" : 1
+  },
+  "hotkeys" : {
+    "clipboard.toggleHistory" : "Cmd+Shift+V",
+    "panel" : "",
+    "screenshot.take" : "Cmd+Shift+A"
+  },
+  "lastAppVersion" : "1.0.0",
+  "launchAtLogin" : true,
+  "moduleSettings" : {
+    "petisland" : {
+      "lanCfg" : {
+        "port" : 9,
+        "ratio" : 0.5
+      }
+    },
+    "screenshot" : {
+      "borderWidth" : 3,
+      "float" : false,
+      "tools" : {
+        "mosaic" : false
+      },
+      "youdaoSecret" : "s"
+    },
+    "sysmon" : {
+      "refreshSec" : 2
+    }
+  },
+  "moduleUpdateLastCheckAt" : 1760000001,
+  "trayMode" : "battery",
+  "tutorialDone" : true,
+  "updateLastCheckAt" : 1760000000
+}
