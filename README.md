@@ -2,6 +2,18 @@
 
 macOS 菜单栏百宝箱：点一下菜单栏图标，弹出一块卡片面板，常用小工具都在里面。原生 Swift 编写（AppKit + SwiftUI），开源，没有账号、付费和埋点。
 
+<p align="center"><img src="docs/images/panel.png" width="600" alt="面板(浅色 / 深色)"></p>
+
+| 悬浮笔记 | 截图标注 |
+|---|---|
+| <img src="docs/images/note.png" width="420" alt="悬浮笔记"> | <img src="docs/images/screenshot.png" width="420" alt="截图标注"> |
+
+<p align="center"><img src="docs/images/onboarding.png" width="520" alt="首次运行向导"></p>
+
+## 下载安装
+
+到 [Releases](https://github.com/lipp1024/baohe/releases/latest) 下载 `Baohe_<版本>_universal.dmg`，拖进「应用程序」即可。安装包已签名并经过 Apple 公证，Apple 芯片和 Intel 都能用。之后有新版本，App 里会提示一键更新。
+
 ## 内置模块
 
 | 模块 | 说明 |
